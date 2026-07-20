@@ -1,128 +1,124 @@
-🎯 InterviewPilot AI
+# 🎯 InterviewPilot AI
 
-An AI-powered Mock Interview Platform that analyzes resumes, generates personalized technical interview questions, conducts voice-based interviews, and evaluates candidate responses using a locally hosted Large Language Model (Llama 3.1 via Ollama).
+An AI-powered Mock Interview Platform that analyzes resumes, generates personalized technical interview questions, conducts voice-based interviews, and evaluates candidate responses using a locally hosted **Llama 3.1** model via **Ollama**.
 
-📌 Table of Contents
-Overview
-Key Features
-Tech Stack
-System Architecture
-Folder Structure
-Installation
-Ollama Setup
-Environment Variables
-Running the Project
-Project Control Flow
-Resume Analysis Flow
-Interview Flow
-Voice Recognition Flow
-Database Design
-API Endpoints
-Security
-Troubleshooting
-Future Improvements
-Deployment
-Author
+---
 
-🧭 Overview
+## ✨ Features
 
-InterviewPilot AI is an enterprise-style AI Mock Interview Platform designed to simulate real technical interviews.
-Unlike traditional interview platforms that rely on predefined question banks, InterviewPilot AI dynamically generates interview questions based on the candidate's uploaded resume.
-Instead of sending sensitive resume data to cloud AI providers, the application performs all AI inference locally using Ollama + Llama 3.1, providing:
+- 🔐 Secure User Authentication (JWT)
+- 📄 Resume Upload & AI Resume Analysis
+- 🤖 Personalized Interview Question Generation
+- 🎤 Voice-Based Interview using Web Speech API
+- ⏱️ Timer-Based Technical Interviews
+- 📊 AI Answer Evaluation & Performance Report
+- 📚 Interview History & Analytics
+- 💻 Responsive UI with Tailwind CSS
+- 🦙 Local AI Inference using Ollama + Llama 3.1
 
-Complete data privacy
-No API costs
-Faster local inference
-Offline AI capability
+---
 
-🎯 Use Cases
-Software Engineering Interview Practice
-Campus Placement Preparation
-Technical Hiring Simulation
-Career Coaching
-Coding Bootcamps
-University Training Programs
-Internal Employee Assessment
+## 🛠️ Tech Stack
 
-✨ Key Features
-Category	Features
-Authentication	Register, Login, JWT Authentication
-Resume	PDF Upload, Resume Parsing, AI Resume Analysis
-Interview	AI Generated Questions, Personalized Interviews, Timer Based Questions
-Voice	Voice Interview using Web Speech API
-AI Evaluation	Confidence Score, Communication Score, Technical Accuracy Score
-Reports	Interview History, Analytics Dashboard
-Database	MongoDB
-AI	Ollama + Llama 3.1
-UI	Responsive React + Tailwind CSS
-🛠 Tech Stack
-Frontend
-React.js
-Tailwind CSS
-Axios
-React Router
-Web Speech API
-Backend
-Node.js
-Express.js
-JWT Authentication
-Multer
-PDF Parser
-Database
-MongoDB
-AI
-Ollama
-Llama 3.1 (8B)
-Development Tools
-VS Code
-Git
-GitHub
-Postman
+### Frontend
+- React.js
+- Tailwind CSS
+- Axios
+- React Router
+- Web Speech API
 
-🚀 Installation
-Clone the repository:
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- JWT Authentication
+- Multer
 
-git clone (https://github.com/sanskargangwar/AiInterviewer.git)
-Move into the project directory:
-cd InterviewPilot-AI
-Install backend dependencies:
+### AI
+- Ollama
+- Llama 3.1 (8B)
+
+---
+
+## 🚀 Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/sanskargangwar/AiInterviewer.git
+cd AiInterviewer
+```
+
+### 2. Install Dependencies
+
+**Backend**
+
+```bash
 cd server
 npm install
-Install frontend dependencies:
+```
+
+**Frontend**
+
+```bash
 cd ../client
 npm install
-🦙 Ollama & Llama 3.1 Setup
-Step 1: Install Ollama
+```
 
-Download and install Ollama from:
+---
+
+## 🦙 Ollama Setup
+
+### Install Ollama
+
+Download from:
 
 https://ollama.com/download
-Verify installation:
 
+Verify installation
+
+```bash
 ollama --version
-Start the Ollama server:
+```
+
+Start Ollama
+
+```bash
 ollama serve
-Download the Llama 3.1 model:
+```
+
+Download Llama 3.1
+
+```bash
 ollama pull llama3.1:8b
-Run the model:
+```
+
+Run the model
+
+```bash
 ollama run llama3.1:8b
-List installed models:
+```
+
+List installed models
+
+```bash
 ollama list
-Remove a model:
-ollama rm llama3.1:8b
-Important: Keep the ollama serve process running while using the application.
+```
 
-🔑 Environment Variables
+> **Note:** Keep `ollama serve` running while using the application.
 
-Create a .env file inside the server folder.
+---
 
+## 🔑 Environment Variables
+
+Create a `.env` file inside the **server** folder.
+
+```env
 PORT=8000
-NODE_ENV=development
 
-MONGO_URI=mongodb://127.0.0.1:27017/interviewpilot
+MONGO_URI=your_mongodb_connection
 
-JWT_SECRET=your_super_secret_key
-JWT_EXPIRES_IN=7d
+JWT_SECRET=your_secret_key
 
 OLLAMA_BASE_URL=http://localhost:11434
 OLLAMA_MODEL=llama3.1:8b
@@ -130,50 +126,120 @@ OLLAMA_MODEL=llama3.1:8b
 CLIENT_URL=http://localhost:5173
 
 CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_cloudinary_key
-CLOUDINARY_API_SECRET=your_cloudinary_secret
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
 
 RAZORPAY_KEY_ID=your_key
 RAZORPAY_KEY_SECRET=your_secret
-▶️ Running the Project
+```
 
-Open three separate terminals:
+---
 
-Terminal 1 – Start Ollama
+## ▶️ Run the Project
+
+Open **3 terminals**.
+
+### Terminal 1
+
+```bash
 ollama serve
-Terminal 2 – Start Backend
+```
+
+### Terminal 2
+
+```bash
 cd server
 npm run dev
-Terminal 3 – Start Frontend
+```
+
+### Terminal 3
+
+```bash
 cd client
 npm run dev
-🗄️ Database Collections
-Users
-Interviews
-Questions
-Reports
-Transactions (if payments are enabled)
-🔐 Security
+```
+
+Open:
+
+```
+http://localhost:5173
+```
+
+---
+
+## 🔄 Project Workflow
+
+```text
+User
+   │
+   ▼
+React Frontend
+   │
+Axios API Request
+   │
+Express Backend
+   │
 JWT Authentication
-Protected Routes
-Password Hashing (bcrypt)
-Input Validation
-Secure REST APIs
-Role-based Access Control (if applicable)
-📌 Common Issues
-Problem	Solution
-Ollama not responding	Run ollama serve
-Model not found	Run ollama pull llama3.1:8b
-MongoDB connection error	Check MONGO_URI
-JWT error	Verify JWT_SECRET
-Speech Recognition not working	Use Google Chrome and allow microphone access
-CORS error	Verify CLIENT_URL and backend CORS configuration
-Note: Ollama runs locally and cannot be accessed by cloud services like Render or Vercel. For production deployments, replace the local Ollama integration with a hosted LLM API (such as OpenRouter, Gemini, or OpenAI), or host Ollama on your own server or virtual machine that exposes an accessible endpoint.
+   │
+Controller
+   ├───────────────┐
+   │               │
+MongoDB       Ollama (Llama 3.1)
+   │               │
+   └──────► AI Response
+                 │
+            Backend Response
+                 │
+          React UI Updates
+```
 
-👨‍💻 Author
+---
 
-Sanskar Gangwar
+## 📂 Database Collections
 
-GitHub: https://github.com/sanskargangwar
-LinkedIn: https://www.linkedin.com/in/sanskar-gangwar-b061192a9/
-Email: sanskargangwar@gmail.com
+- Users
+- Interviews
+- Questions
+- Reports
+
+---
+
+## 🔐 Security
+
+- JWT Authentication
+- Password Hashing (bcrypt)
+- Protected Routes
+- Input Validation
+- Secure REST APIs
+
+---
+
+## ⚠️ Common Issues
+
+| Problem | Solution |
+|---------|----------|
+| Ollama not running | `ollama serve` |
+| Model not found | `ollama pull llama3.1:8b` |
+| MongoDB error | Check `MONGO_URI` |
+| JWT error | Verify `JWT_SECRET` |
+| Speech Recognition | Use Google Chrome and allow microphone permission |
+
+---
+
+
+
+> **Note:** Ollama runs locally and cannot be deployed directly on Render or Vercel. For production deployment, replace Ollama with a cloud-based LLM API (OpenRouter, Gemini, or OpenAI) or host Ollama on a dedicated server.
+
+---
+
+## 👨‍💻 Author
+
+**Sanskar Gangwar**
+
+- 📧 Email: sanskargangwar@gmail.com
+- 💼 LinkedIn: https://www.linkedin.com/in/sanskar-gangwar-b061192a9/
+- 💻 GitHub: https://github.com/sanskargangwar
+
+---
+
+⭐ **If you found this project useful, don't forget to star the repository!**
