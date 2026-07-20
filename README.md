@@ -23,6 +23,7 @@ Troubleshooting
 Future Improvements
 Deployment
 Author
+
 🧭 Overview
 
 InterviewPilot AI is an enterprise-style AI Mock Interview Platform designed to simulate real technical interviews.
@@ -77,51 +78,17 @@ VS Code
 Git
 GitHub
 Postman
-🏗 System Architecture
-                    User
-                      │
-                      ▼
-      React Frontend (Tailwind CSS)
-                      │
-           Axios REST API Calls
-                      │
-                      ▼
-        Express.js Backend Server
-                      │
-      ┌───────────────┼───────────────┐
-      │               │               │
-      ▼               ▼               ▼
- Authentication   MongoDB        Ollama API
-      │               │               │
-      ▼               ▼               ▼
- JWT Middleware   User Data      Llama 3.1 Model
-                      │
-                      ▼
-              AI Generated Response
-                      │
-                      ▼
-          Backend Response to React
-                      │
-                      ▼
-             UI Updates Automatically
 
 🚀 Installation
-
 Clone the repository:
 
-git clone https://github.com/your-username/InterviewPilot-AI.git
-
+git clone (https://github.com/sanskargangwar/AiInterviewer.git)
 Move into the project directory:
-
 cd InterviewPilot-AI
-
 Install backend dependencies:
-
 cd server
 npm install
-
 Install frontend dependencies:
-
 cd ../client
 npm install
 🦙 Ollama & Llama 3.1 Setup
@@ -130,31 +97,19 @@ Step 1: Install Ollama
 Download and install Ollama from:
 
 https://ollama.com/download
-
 Verify installation:
 
 ollama --version
-
 Start the Ollama server:
-
 ollama serve
-
 Download the Llama 3.1 model:
-
 ollama pull llama3.1:8b
-
 Run the model:
-
 ollama run llama3.1:8b
-
 List installed models:
-
 ollama list
-
 Remove a model:
-
 ollama rm llama3.1:8b
-
 Important: Keep the ollama serve process running while using the application.
 
 🔑 Environment Variables
